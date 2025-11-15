@@ -1,0 +1,14 @@
+#include <stdio.h>
+int n, k, arr[20];
+int isSubsetSum(int idx, int sum) {
+if (sum == 0) return 1;
+if (idx == n || sum < 0) return 0;
+return isSubsetSum(idx + 1, sum - arr[idx]) || isSubsetSum(idx + 1, sum);
+}
+int main() {
+scanf("%d", &n);
+for (int i = 0; i < n; i++) scanf("%d", &arr[i]);
+scanf("%d", &k);
+printf("%d\n", isSubsetSum(0, k));
+return 0;
+}
